@@ -1,317 +1,597 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <meta name="description" content="Personal academic portfolio of Adilet Sergazyuly — KBTU Computer Science in Information Systems (2024–2028), ICPC, AI/ML projects, and technical notes.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="description" content="Adilet Sergazyuly — CS @ KBTU, AI/ML Systems, and Competitive Programming (ICPC Kazakhstan Rank 7 / 173, Northern Eurasia Finals).">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Әділет Серғазыұлы — ҚБТУ · Ақпараттық жүйелер</title>
+  <title>Adilet Sergazyuly — CS @ KBTU · AI/ML &amp; ICPC</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="portfolio">
-  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
-  <a id="skip-link" class="skip-link" href="#main-content">Негізгі мазмұнға өту</a>
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- LIVE FIG. 01: full-screen Three.js plexus stage (scroll-driven, 4 states) -->
+  <canvas id="bg-stage" class="bg-stage" aria-hidden="true"></canvas>
+
+  <!-- Minimal monospace telemetry for the 3D stage -->
+  <div id="stage-hud" class="stage-hud" aria-hidden="true">
+    <span class="stage-hud__fig">FIG. 01 · STAGE <span id="hud-stage-num">01</span> / 04</span>
+    <span id="hud-stage-name" class="stage-hud__name">NEURAL GRAPH</span>
+    <span class="stage-hud__ticks">
+      <span class="stage-hud__tick is-active"></span>
+      <span class="stage-hud__tick"></span>
+      <span class="stage-hud__tick"></span>
+      <span class="stage-hud__tick"></span>
+    </span>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="header-left">
-        <a class="brand-wordmark" href="#about">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span id="brand-wordmark-label">ADILET S.</span>
-        </a>
-        <div id="corner-socials" class="corner-socials"></div>
-      </div>
+      <a class="brand" href="#hero" data-scroll-to="#hero">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name" data-i18n="brandName">Adilet S.</span>
+      </a>
 
-      <nav id="primary-nav" class="header-nav" aria-label="Primary navigation">
-        <ul id="nav-list" class="nav-list"></ul>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#projects" data-scroll-to="#projects" data-i18n="navProjects">Projects</a></li>
+          <li><a class="nav-link" href="#achievements" data-scroll-to="#achievements" data-i18n="navAchievements">Achievements</a></li>
+          <li><a class="nav-link" href="#notes" data-scroll-to="#notes" data-i18n="navNotes">Notes</a></li>
+          <li><a class="nav-link" href="#contact" data-scroll-to="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
       </nav>
 
-      <div class="header-right">
-        <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Select language"></div>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"></button>
+      <div class="header-actions">
+        <div class="header-socials" aria-label="Developer profiles">
+          <a class="icon-btn" href="https://github.com/Ad1let1" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/adilet-sergazyuly/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://codeforces.com/profile/adl" target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="10" width="4" height="10" rx="0.5"/>
+              <rect x="10" y="4" width="4" height="16" rx="0.5"/>
+              <rect x="17" y="13" width="4" height="7" rx="0.5"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn" type="button" data-lang-btn="kz" aria-pressed="false">KZ</button>
+          <button class="lang-btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+          <button class="lang-btn is-active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-brand-label" data-lenis-prevent="" data-lenis-prevent-wheel="" data-lenis-prevent-touch="" hidden>
-    <div class="drawer-top">
-      <span class="brand-wordmark">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span id="drawer-brand-label">ADILET S.</span>
-      </span>
-      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close menu"></button>
-    </div>
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-lenis-prevent hidden>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <span id="drawer-title" class="brand">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__name" data-i18n="brandName">Adilet S.</span>
+        </span>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
 
-    <nav id="mobile-drawer-nav" class="drawer-nav" aria-label="Mobile navigation">
-      <ul id="drawer-nav-list"></ul>
-    </nav>
+      <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+        <a class="drawer-link" href="#projects" data-scroll-to="#projects" data-i18n="navProjects">Projects</a>
+        <a class="drawer-link" href="#achievements" data-scroll-to="#achievements" data-i18n="navAchievements">Achievements</a>
+        <a class="drawer-link" href="#notes" data-scroll-to="#notes" data-i18n="navNotes">Notes</a>
+        <a class="drawer-link" href="#contact" data-scroll-to="#contact" data-i18n="navContact">Contact</a>
+      </nav>
 
-    <div class="drawer-footer">
-      <div id="drawer-socials" class="drawer-socials"></div>
+      <div class="mobile-drawer__controls">
+        <div class="lang-switch" role="group" aria-label="Mobile language selector">
+          <button class="lang-btn" type="button" data-lang-btn="kz" aria-pressed="false">KZ</button>
+          <button class="lang-btn" type="button" data-lang-btn="ru" aria-pressed="false">RU</button>
+          <button class="lang-btn is-active" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        </div>
+        <button class="btn btn--secondary btn--sm" type="button" data-theme-mirror data-i18n="themeToggleText">Switch Theme (Dark / Light)</button>
+      </div>
+
+      <div class="mobile-drawer__socials">
+        <a class="social-pill" href="https://github.com/Ad1let1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="social-pill" href="https://www.linkedin.com/in/adilet-sergazyuly/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="social-pill" href="https://codeforces.com/profile/adl" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
+      </div>
     </div>
   </div>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section id="about" class="hero">
+    <!-- SECTION 1: HERO (right column intentionally empty: the 3D neural graph floats there) -->
+    <section id="hero" class="hero" data-stage="0">
       <div class="container hero-grid">
-        <div>
-          <p class="hero-kicker">
-            <span class="hero-kicker-dot" aria-hidden="true"></span>
-            <span id="hero-kicker-text">ҚБТУ · Ақпараттық жүйелер · 2028</span>
-          </p>
-
-          <h1 class="hero-title">
-            <span class="hero-line-mask">
-              <span id="hero-first-name" class="hero-line-inner">Әділет</span>
-            </span>
-            <span class="hero-line-mask">
-              <span id="hero-last-name" class="hero-line-inner">Серғазыұлы</span>
-            </span>
-          </h1>
-
-          <div class="hero-lead">
-            <p id="hero-role" class="hero-role">Болашақ AI/ML инженері, ҚБТУ 2028</p>
-            <p id="hero-bio" class="hero-bio">Жасанды интеллект (AI), ICPC спорттық бағдарламалау және математика бағыттарына қызығатын информатика студенті.</p>
+        <div class="hero__copy">
+          <div class="status-badge hero-stagger">
+            <span class="status-badge__dot" aria-hidden="true"></span>
+            <span class="status-badge__text" data-i18n="heroBadge">KBTU · CS / IS '28 · OPEN TO ML INTERNSHIPS</span>
           </div>
 
-          <div class="hero-actions">
-            <a id="hero-cta-projects" class="btn btn--primary kinetic-trigger" href="#projects" data-magnetic="true" data-magnetic-strength="0.24" data-magnetic-max="8">Жобаларды көру</a>
-            <a id="hero-cta-blog" class="btn btn--secondary kinetic-trigger" href="blog.html" data-magnetic="true" data-magnetic-strength="0.24" data-magnetic-max="8">Блог және жазбалар</a>
+          <h1 class="hero__title hero-stagger" data-i18n="heroTitle">CS @ KBTU — AI/ML Systems &amp; Competitive Programming</h1>
+
+          <p class="hero__subtitle hero-stagger" data-i18n="heroSubtitle">ICPC Kazakhstan Rank 7 / 173 (1st Degree Diploma, Northern Eurasia Finals). Building machine learning pipelines and writing about algorithms &amp; deep learning.</p>
+
+          <div class="hero__actions hero-stagger">
+            <a class="btn btn--primary" href="#projects" data-scroll-to="#projects" data-i18n="heroCtaPrimary">Selected Projects</a>
+            <!-- Drop cv.pdf next to index.html, set href="cv.pdf" download and remove data-cv-placeholder -->
+            <a id="cv-download-btn" class="btn btn--secondary" href="#contact" data-cv-placeholder="true" data-i18n="heroCtaSecondary">Download CV (PDF)</a>
           </div>
+
+          <dl class="hero__meta hero-stagger">
+            <div class="hero__meta-item">
+              <dt data-i18n="metaEduLabel">PROGRAM</dt>
+              <dd data-i18n="metaEduValue">BSc CS in Information Systems (2024–2028)</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt data-i18n="metaFocusLabel">FOCUS</dt>
+              <dd data-i18n="metaFocusValue">ML Pipelines · Algorithms · Systems</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt data-i18n="metaLocLabel">BASE</dt>
+              <dd data-i18n="metaLocValue">Almaty, Kazakhstan (UTC+5)</dd>
+            </div>
+          </dl>
         </div>
 
-        <figure class="hero-art">
-          <div id="hero-svg-frame" class="hero-svg-frame">
-            <svg class="hero-svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-              <rect x="16" y="16" width="288" height="288" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
-              <line x1="16" y1="160" x2="304" y2="160" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
-              <line x1="160" y1="16" x2="160" y2="304" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
-              <line x1="16" y1="88" x2="304" y2="88" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
-              <line x1="16" y1="232" x2="304" y2="232" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
-
-              <g id="hero-graph-rings">
-                <circle cx="160" cy="160" r="102" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
-                <circle cx="160" cy="160" r="54" stroke="currentColor" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="4 4"/>
-              </g>
-
-              <g id="hero-graph-nodes">
-                <path d="M 60 228 L 128 110 L 194 190 L 258 86" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.35"/>
-                <path d="M 60 228 L 234 234 L 128 110" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
-                <path d="M 194 190 L 234 234 L 258 86" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
-
-                <path class="hero-graph-pulse" d="M 60 228 L 128 110 L 194 190 L 258 86" stroke-linecap="round"/>
-                <path class="hero-graph-pulse hero-graph-pulse--alt" d="M 60 228 L 234 234 L 258 86" stroke-linecap="round"/>
-
-                <circle cx="60" cy="228" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="128" cy="110" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="194" cy="190" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="234" cy="234" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
-
-                <circle class="hero-node-ping" cx="258" cy="86" r="7" stroke="#C84B31" stroke-width="1.25"/>
-                <circle class="hero-node-ring" cx="258" cy="86" r="12" stroke="#C84B31" stroke-opacity="0.4" stroke-width="1"/>
-                <circle cx="258" cy="86" r="5.5" fill="#C84B31"/>
-              </g>
-            </svg>
-            <figcaption class="hero-svg-caption">
-              <span id="hero-svg-label">Алгоритмдер · Жүйелер · AI/ML</span>
-              <span id="hero-svg-index">FIG. 01</span>
-            </figcaption>
-          </div>
-        </figure>
-      </div>
-
-      <div class="container hero-bottom">
-        <div id="hero-hud" class="hero-hud" aria-label="Live editorial metadata">
-          <span class="hud-item">
-            <span class="hud-live-dot" aria-hidden="true"></span>
-            <span id="hero-meta-location">Алматы</span>
-            <span id="hud-almaty-time" class="hud-value">--:--:--</span>
-            <span id="hud-almaty-tz">UTC+5</span>
-          </span>
-          <span class="hud-item">
-            <span id="hud-scroll-label">ПРОГРЕСС</span>
-            <span id="hud-scroll-pct" class="hud-value">00%</span>
-          </span>
-          <span id="hero-meta-focus" class="hud-item">AI / ML · ICPC · Математика</span>
-        </div>
-        <a id="hero-scroll-cue" class="scroll-cue" href="#education">Төмен қарай</a>
+        <div class="hero__stage-space" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- 01 / Education & ICPC -->
-    <section id="education" class="editorial-section reveal-section">
+    <!-- SECTION 2: SELECTED PROJECTS (STACKING CARDS) -->
+    <section id="projects" class="section projects-section" data-stage="1">
       <div class="container">
-        <div class="section-hairline" aria-hidden="true"></div>
-        <div class="section-layout">
-          <aside class="section-aside">
-            <div id="edu-index" class="section-index">01</div>
-            <h2 id="edu-title" class="section-title">Білім және ICPC олимпиадалары</h2>
-            <p id="edu-subtitle" class="section-subtitle"></p>
-          </aside>
+        <header class="section-header">
+          <span class="section-eyebrow" data-i18n="projectsEyebrow">01 / SELECTED PROJECTS</span>
+          <h2 class="section-heading reveal" data-i18n="projectsHeading">Selected Engineering &amp; ML Systems</h2>
+          <p class="section-lead reveal" data-i18n="projectsLead">Structured engineering case studies spanning tabular ML modeling and relational systems design.</p>
+        </header>
 
-          <div class="section-body">
-            <div class="subsection-block">
-              <h3 id="edu-subheading" class="subsection-heading"></h3>
-              <div id="education-list" class="editorial-list"></div>
-            </div>
+        <!--
+          To add a 3rd project later:
+          1) copy one <article class="project-card"> below, set data-index="2" and a new data-media-id;
+          2) add the same id to MEDIA_REGISTRY in main.js (preview + modal content);
+          3) add its i18n keys (p3Num, p3Title, ...) to the I18N dictionary.
+        -->
+        <div class="projects-stack">
+          <!-- CARD 01 -->
+          <article class="project-card" data-index="0" data-media-id="telco-churn">
+            <div class="project-card__inner">
+              <div class="project-card__dim" aria-hidden="true"></div>
 
-            <div class="subsection-block">
-              <h3 id="icpc-subheading" class="subsection-heading"></h3>
-              <div id="icpc-list" class="editorial-list"></div>
+              <div class="project-card__top">
+                <span class="project-card__num" data-i18n="p1Num">01 / ML PIPELINE</span>
+                <ul class="tag-list" aria-label="Technology stack">
+                  <li class="tag">Python</li>
+                  <li class="tag">LightGBM</li>
+                  <li class="tag">Scikit-learn</li>
+                  <li class="tag">Feature Engineering</li>
+                </ul>
+              </div>
+
+              <h3 class="project-card__title" data-i18n="p1Title">Telco Customer Churn Prediction</h3>
+
+              <div class="project-card__grid">
+                <div class="project-spec">
+                  <h4 class="project-spec__label" data-i18n="labelProblem">PROBLEM</h4>
+                  <p class="project-spec__text" data-i18n="p1Problem">Imbalanced churn data: raw accuracy hides false negatives, so at-risk subscribers go unnoticed.</p>
+                </div>
+
+                <div class="project-spec">
+                  <h4 class="project-spec__label" data-i18n="labelSolution">ENGINEERING SOLUTION</h4>
+                  <p class="project-spec__text" data-i18n="p1Solution">Leak-free Scikit-learn pipeline, tenure and billing-ratio features, stratified CV over LightGBM and baselines.</p>
+                </div>
+
+                <div class="project-spec project-metric-box">
+                  <h4 class="project-spec__label" data-i18n="labelResult">RESULT / METRICS</h4>
+                  <div class="metric-chips">
+                    <span class="metric-chip">ROC-AUC: 0.XX (TBD)</span>
+                    <span class="metric-chip">F1-Score: 0.XX (TBD)</span>
+                    <span class="metric-chip" data-i18n="p1Badge">Intro to ML</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-card__actions">
+                <a class="btn btn--secondary btn--sm" href="https://github.com/Ad1let1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="btn btn--outline-accent btn--sm" type="button" data-open-detail="telco-churn" data-i18n="caseStudyBtn">Case Study</button>
+              </div>
             </div>
-          </div>
+          </article>
+
+          <!-- CARD 02 -->
+          <article class="project-card" data-index="1" data-media-id="university-registration">
+            <div class="project-card__inner">
+              <div class="project-card__dim" aria-hidden="true"></div>
+
+              <div class="project-card__top">
+                <span class="project-card__num" data-i18n="p2Num">02 / SYSTEMS &amp; OOP</span>
+                <ul class="tag-list" aria-label="Technology stack">
+                  <li class="tag">Java</li>
+                  <li class="tag">PostgreSQL</li>
+                  <li class="tag">OOP</li>
+                  <li class="tag">Concurrency</li>
+                </ul>
+              </div>
+
+              <h3 class="project-card__title" data-i18n="p2Title">University Subject Registration System</h3>
+
+              <div class="project-card__grid">
+                <div class="project-spec">
+                  <h4 class="project-spec__label" data-i18n="labelProblem">PROBLEM</h4>
+                  <p class="project-spec__text" data-i18n="p2Problem">Enrollment must enforce prerequisites, credit caps, schedule conflicts and seat limits without overbooking.</p>
+                </div>
+
+                <div class="project-spec">
+                  <h4 class="project-spec__label" data-i18n="labelSolution">ENGINEERING SOLUTION</h4>
+                  <p class="project-spec__text" data-i18n="p2Solution">Modular OOP domain layer in Java backed by normalized PostgreSQL tables and transactional seat checks.</p>
+                </div>
+
+                <div class="project-spec project-metric-box">
+                  <h4 class="project-spec__label" data-i18n="labelResult">RESULT / METRICS</h4>
+                  <div class="metric-chips">
+                    <span class="metric-chip" data-i18n="p2Metric1">Zero Double-Booking</span>
+                    <span class="metric-chip" data-i18n="p2Metric2">OOP in Java</span>
+                    <span class="metric-chip">Latency: TBD</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-card__actions">
+                <a class="btn btn--secondary btn--sm" href="https://github.com/Ad1let1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="btn btn--outline-accent btn--sm" type="button" data-open-detail="university-registration" data-i18n="caseStudyBtn">Case Study</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 02 / Key Subjects & Languages -->
-    <section id="subjects" class="editorial-section reveal-section">
+    <!-- SECTION 3: ACHIEVEMENTS & CORE STACK -->
+    <section id="achievements" class="section" data-stage="2">
       <div class="container">
-        <div class="section-hairline" aria-hidden="true"></div>
-        <div class="section-layout">
-          <aside class="section-aside">
-            <div id="subjects-index" class="section-index">02</div>
-            <h2 id="subjects-title" class="section-title">Негізгі пәндер және тілдер</h2>
-            <p id="subjects-subtitle" class="section-subtitle"></p>
-          </aside>
+        <header class="section-header">
+          <span class="section-eyebrow" data-i18n="achEyebrow">02 / ACHIEVEMENTS &amp; STACK</span>
+          <h2 class="section-heading reveal" data-i18n="achHeading">Competitive Programming &amp; Technical Stack</h2>
+        </header>
 
-          <div class="section-body">
-            <div id="subjects-grid" class="subjects-grid"></div>
+        <!-- Highlighted ICPC Block -->
+        <div class="icpc-showcase glass reveal">
+          <div class="icpc-showcase__head">
+            <span class="icpc-showcase__kicker">ICPC · INTERNATIONAL COLLEGIATE PROGRAMMING CONTEST</span>
+            <span class="icpc-badge" data-i18n="icpcBadge">NORTHERN EURASIA FINALS</span>
+          </div>
 
-            <div class="inline-spec-grid reveal-block">
+          <p class="icpc-showcase__headline" data-i18n="icpcHeadline">Rank 7 / 173 Teams · 1st Degree Diploma · Northern Eurasia Finals</p>
+          <p class="icpc-showcase__hint" data-i18n="icpcHint">Hover a season to preview · Click to open details</p>
+
+          <div class="icpc-ledger">
+            <button class="icpc-row" type="button" data-media-id="icpc-2026">
+              <span class="icpc-row__season">2026–2027</span>
+              <span class="icpc-row__main">
+                <strong class="icpc-row__contest">The 2026 ICPC Kazakhstan Regional Contest &amp; Northern Eurasia Finals</strong>
+                <span class="icpc-row__team"><span data-i18n="teamLabel">Team</span>: O(DA^2)</span>
+              </span>
+              <span class="icpc-row__result" data-i18n="icpc2026Result">Rank 7 / 173 teams · First Degree Diploma</span>
+              <span class="icpc-row__arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <button class="icpc-row" type="button" data-media-id="icpc-2025">
+              <span class="icpc-row__season">2025–2026</span>
+              <span class="icpc-row__main">
+                <strong class="icpc-row__contest">The 2025 ICPC Northern Eurasia Finals</strong>
+                <span class="icpc-row__team"><span data-i18n="teamLabel">Team</span>: TORNADO++</span>
+              </span>
+              <span class="icpc-row__result" data-i18n="icpc2025Result">20 of 68 in Central Asia · Overall (Northern Eurasia Finals): 166 of 317 teams · Regional Rank 19 (2nd Degree Diploma)</span>
+              <span class="icpc-row__arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <button class="icpc-row" type="button" data-media-id="icpc-2024">
+              <span class="icpc-row__season">2024–2025</span>
+              <span class="icpc-row__main">
+                <strong class="icpc-row__contest">The 2024 ICPC Kazakhstan Regional Contest</strong>
+                <span class="icpc-row__team"><span data-i18n="teamLabel">Team</span>: KAY</span>
+              </span>
+              <span class="icpc-row__result" data-i18n="icpc2024Result">Rank 47 · Third Degree Diploma</span>
+              <span class="icpc-row__arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Column Technical Stack -->
+        <div class="stack-grid reveal">
+          <div class="stack-col glass">
+            <h3 class="stack-col__title" data-i18n="stackCol1">ML &amp; Data</h3>
+            <ul class="stack-list">
+              <li>Python (NumPy, Pandas)</li>
+              <li>LightGBM &amp; Scikit-learn</li>
+              <li>Feature Engineering &amp; Evaluation</li>
+              <li>Linear Algebra · Calculus · Statistics</li>
+              <li class="stack-list__next" data-i18n="stackNextFocus">Next Focus: Deep Learning, RL, Computer Vision</li>
+            </ul>
+          </div>
+
+          <div class="stack-col glass">
+            <h3 class="stack-col__title" data-i18n="stackCol2">Languages</h3>
+            <ul class="stack-list">
+              <li>C++ (ICPC &amp; Algorithms)</li>
+              <li>Python</li>
+              <li>Java (OOP)</li>
+              <li>SQL (PostgreSQL)</li>
+            </ul>
+          </div>
+
+          <div class="stack-col glass">
+            <h3 class="stack-col__title" data-i18n="stackCol3">Systems &amp; Tools</h3>
+            <ul class="stack-list">
+              <li>PostgreSQL Relational Databases</li>
+              <li>Backend &amp; Web Development</li>
+              <li>Algorithms &amp; Data Structures</li>
+              <li>Computer Networks &amp; Architecture</li>
+              <li>Cybersecurity Fundamentals · Git</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Collapsible Coursework & Education Spoiler -->
+        <details class="coursework-details glass reveal">
+          <summary class="coursework-summary">
+            <span class="coursework-summary__title" data-i18n="courseworkSummary">KBTU Core Coursework &amp; Education (2024–2028)</span>
+            <span class="coursework-summary__hint" data-i18n="courseworkToggle">Expand syllabus</span>
+          </summary>
+
+          <div class="coursework-body">
+            <div class="edu-strip">
+              <div class="edu-strip__item">
+                <span class="edu-strip__period">2024 – 2028</span>
+                <strong data-i18n="eduKbtuName">Kazakh-British Technical University (KBTU)</strong>
+                <span class="edu-strip__sub" data-i18n="eduKbtuDesc">Bachelor of Computer Science in Information Systems · Almaty, Kazakhstan</span>
+              </div>
+              <div class="edu-strip__item">
+                <span class="edu-strip__period">2021 – 2024</span>
+                <strong data-i18n="eduLyceumName">Shaltay Smagulov Specialized Lyceum</strong>
+                <span class="edu-strip__sub" data-i18n="eduLyceumDesc">High School · Almaty, Kazakhstan</span>
+              </div>
+            </div>
+
+            <div class="coursework-cols">
               <div>
-                <h3 id="languages-heading" class="subsection-heading"></h3>
-                <ul id="languages-list" class="spec-list"></ul>
+                <h4 class="coursework-col__head" data-i18n="subjMath">Mathematics</h4>
+                <ul class="coursework-list">
+                  <li>Linear Algebra</li>
+                  <li>Calculus 1, 2</li>
+                  <li>Discrete Math</li>
+                  <li>Statistics</li>
+                </ul>
               </div>
               <div>
-                <h3 id="next-focus-heading" class="subsection-heading"></h3>
-                <ul id="next-focus-list" class="spec-list"></ul>
+                <h4 class="coursework-col__head" data-i18n="subjCs">Computer Science Basics</h4>
+                <ul class="coursework-list">
+                  <li>Algorithms and Data Structures</li>
+                  <li>Computer Architecture</li>
+                  <li>Computer Networks</li>
+                  <li>Cybersecurity</li>
+                  <li>ICT · Basics of IS · Business in IS</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="coursework-col__head" data-i18n="subjProg">Programming &amp; Data</h4>
+                <ul class="coursework-list">
+                  <li>C++ &amp; Python</li>
+                  <li>Object-Oriented Programming in Java</li>
+                  <li>Intro to Machine Learning</li>
+                  <li>Database in Postgres</li>
+                  <li>Web &amp; Backend Development</li>
+                </ul>
               </div>
             </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <!-- 03 / Subject-Linked Projects (Nocturnal Obsidian Featured Chapter) -->
-    <section id="projects" class="editorial-section reveal-section chapter-nocturnal">
+    <!-- SECTION 4: LATEST NOTES (ML BLOG FOUNDATION) -->
+    <section id="notes" class="section" data-stage="3">
       <div class="container">
-        <div class="section-hairline" aria-hidden="true"></div>
-        <div class="section-layout">
-          <aside class="section-aside">
-            <div id="projects-index" class="section-index">03</div>
-            <h2 id="projects-title" class="section-title">Пәндік жобалар</h2>
-            <p id="projects-subtitle" class="section-subtitle"></p>
-          </aside>
+        <header class="section-header">
+          <span class="section-eyebrow" data-i18n="notesEyebrow">03 / LATEST NOTES</span>
+          <h2 class="section-heading reveal" data-i18n="notesHeading">Technical Notes &amp; Write-ups</h2>
+          <p id="notes-lang-notice" class="notes-notice" hidden data-i18n="notesNotice">Technical notes and articles are written in English.</p>
+        </header>
 
-          <div class="section-body">
-            <div id="project-filter-bar" class="filter-bar"></div>
-            <div id="projects-list" class="editorial-list"></div>
-            <p id="projects-note" class="project-note"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / Future Plans & Hobbies -->
-    <section id="hobbies" class="editorial-section reveal-section">
-      <div class="container">
-        <div class="section-hairline" aria-hidden="true"></div>
-        <div class="section-layout">
-          <aside class="section-aside">
-            <div id="hobbies-index" class="section-index">04</div>
-            <h2 id="hobbies-title" class="section-title">Жоспарлар және қызығушылықтар</h2>
-            <p id="hobbies-subtitle" class="section-subtitle"></p>
-          </aside>
-
-          <div class="section-body">
-            <div class="plans-grid">
-              <div class="plan-panel reveal-block">
-                <h3 id="plans-heading" class="plan-panel-title"></h3>
-                <p id="plans-goal" class="plan-statement"></p>
-                <p id="plans-desc" class="row-detail"></p>
-              </div>
-
-              <div class="plan-panel reveal-block">
-                <h3 id="hobbies-heading" class="plan-panel-title"></h3>
-                <ul id="hobbies-list" class="editorial-list"></ul>
-              </div>
+        <div class="notes-grid">
+          <article class="note-card glass reveal">
+            <div class="note-card__meta">
+              <span class="note-tag">ICPC</span>
+              <span lang="en">2026-12-06 · 5 min read</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <h3 class="note-card__title" lang="en">ICPC 2026 Problem Breakdown: Reading Constraints Before Coding</h3>
+            <p class="note-card__excerpt" lang="en">Mapping input bounds (N &le; 20, 2000, 10^5) directly to operation budgets so wrong complexity classes get eliminated in the first two minutes.</p>
+            <div class="note-card__footer">
+              <span class="sample-pill">SAMPLE NOTE</span>
+              <button class="note-read-btn" type="button" data-note-id="icpc-2026-breakdown" data-i18n="readNoteBtn">Read note →</button>
+            </div>
+          </article>
 
-    <!-- 05 / Nocturnal Obsidian Finale: Single-Line Contact Directory -->
-    <section id="contact" class="editorial-section reveal-section finale-dark">
-      <div class="container">
-        <div class="section-hairline" aria-hidden="true"></div>
-        <div class="section-layout">
-          <aside class="section-aside">
-            <div id="contact-index" class="section-index">05</div>
-            <h2 id="contact-title" class="section-title">Байланыс</h2>
-            <p id="contact-subtitle" class="section-subtitle"></p>
-          </aside>
+          <article class="note-card glass reveal">
+            <div class="note-card__meta">
+              <span class="note-tag">ML</span>
+              <span lang="en">2026-11-28 · 6 min read</span>
+            </div>
+            <h3 class="note-card__title" lang="en">Feature Engineering for Tabular Data &amp; Imbalanced Churn</h3>
+            <p class="note-card__excerpt" lang="en">Why tenure-normalized spend ratios, leak-free cross-validation folds, and PR-AUC matter more than plain accuracy on customer churn tasks.</p>
+            <div class="note-card__footer">
+              <span class="sample-pill">SAMPLE NOTE</span>
+              <button class="note-read-btn" type="button" data-note-id="tabular-feature-engineering" data-i18n="readNoteBtn">Read note →</button>
+            </div>
+          </article>
 
-          <div class="section-body">
-            <div id="contact-list" class="contact-list"></div>
-          </div>
+          <article class="note-card glass reveal">
+            <div class="note-card__meta">
+              <span class="note-tag">Math</span>
+              <span lang="en">2026-11-15 · 4 min read</span>
+            </div>
+            <h3 class="note-card__title" lang="en">Linear Algebra &amp; Conditioning Behind Gradient Descent</h3>
+            <p class="note-card__excerpt" lang="en">How eigenvalues of the Hessian govern step-size stability and why simple feature standardization accelerates convergence on real datasets.</p>
+            <div class="note-card__footer">
+              <span class="sample-pill">SAMPLE NOTE</span>
+              <button class="note-read-btn" type="button" data-note-id="linear-algebra-gd" data-i18n="readNoteBtn">Read note →</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="privacy" class="site-footer finale-dark">
-    <div class="almaty-horizon" aria-hidden="true">
-      <svg class="almaty-horizon-svg" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
-        <path d="M0 98 L120 74 L210 86 L340 42 L440 68 L560 22 L670 58 L780 34 L910 72 L1040 16 L1160 54 L1290 38 L1440 82" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2"/>
-        <path d="M0 104 L160 88 L290 92 L410 62 L540 78 L660 46 L810 74 L950 52 L1110 76 L1260 60 L1440 94" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-        <path d="M0 108 Q 240 86, 480 96 T 960 90 T 1440 102" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="6 8"/>
-        <circle cx="560" cy="22" r="2.5" fill="#E8745B"/>
-        <circle cx="1040" cy="16" r="2.5" fill="#5EEAD4"/>
-      </svg>
-    </div>
+  <!-- SECTION 5: ABOUT & CONTACT (FOOTER) -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid reveal">
+        <div class="footer-about">
+          <span class="section-eyebrow" data-i18n="contactEyebrow">04 / ABOUT &amp; CONTACT</span>
+          <h2 class="footer-heading" data-i18n="contactHeading">Let’s connect on ML internships, systems, or algorithms.</h2>
+          <p class="footer-bio" data-i18n="contactBio">I am Adilet Sergazyuly, a BSc Computer Science student at KBTU (2024–2028) focused on machine learning pipelines, competitive programming, and mathematical foundations.</p>
+          <p class="footer-interests" data-i18n="contactInterests">Interests: Algorithmic problem solving · Learning languages (Kazakh C2 · Russian B2 · English B1 · Chinese A1) · Mountain hiking</p>
+        </div>
 
-    <div class="container footer-bar">
-      <span id="footer-copyright">© 2026 Әділет Серғазыұлы · ҚБТУ</span>
-      <div class="footer-bar-right">
-        <button id="privacy-trigger" class="privacy-trigger-btn" type="button" aria-haspopup="dialog" aria-controls="privacy-modal-dialog">Құпиялылық</button>
+        <div class="footer-connect">
+          <button id="copy-email-btn" class="copy-email-btn glass" type="button" data-email="4d1let0@gmail.com">
+            <span class="copy-email-btn__label" data-i18n="copyEmailLabel">COPY EMAIL</span>
+            <span class="copy-email-btn__value">4d1let0@gmail.com</span>
+            <span class="copy-email-btn__action" data-i18n="copyEmailAction">Copy ↗</span>
+          </button>
+
+          <div class="footer-links">
+            <a class="social-pill" href="https://github.com/Ad1let1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="social-pill" href="https://www.linkedin.com/in/adilet-sergazyuly/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="social-pill" href="https://codeforces.com/profile/adl" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
+            <!-- Replace href with your Telegram link (https://t.me/...) and remove data-placeholder-link when ready -->
+            <a class="social-pill" href="#contact" data-placeholder-link="telegram">Telegram (TBD)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy" data-i18n="footerCopy">© 2026 Adilet Sergazyuly · KBTU</span>
+        <button id="privacy-btn" class="footer-privacy-btn" type="button" data-i18n="privacyBtn">Privacy Notice</button>
       </div>
     </div>
   </footer>
 
-  <!-- Lightweight Accessible Privacy Notice Modal (FR-09 / AC-15) -->
-  <div id="privacy-modal-backdrop" class="modal-backdrop" hidden>
-    <div id="privacy-modal-dialog" class="modal-dialog modal-dialog--compact" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" data-lenis-prevent="" data-lenis-prevent-wheel="" data-lenis-prevent-touch="">
-      <div class="modal-header">
-        <h2 id="privacy-modal-title" class="modal-heading-label">Құпиялылық туралы хабарлама</h2>
-        <button id="privacy-modal-close" class="modal-close-btn" type="button" aria-label="Close"></button>
+  <!-- VIEWFINDER HOVER PREVIEW (fine pointers only; filled from MEDIA_REGISTRY) -->
+  <div id="viewfinder" class="viewfinder" aria-hidden="true">
+    <div class="viewfinder__inner">
+      <span class="vf-corner vf-corner--tl"></span>
+      <span class="vf-corner vf-corner--tr"></span>
+      <span class="vf-corner vf-corner--bl"></span>
+      <span class="vf-corner vf-corner--br"></span>
+      <div class="viewfinder__top">
+        <span class="viewfinder__dot"></span>
+        <span id="vf-badge" class="viewfinder__badge"></span>
       </div>
-      <div class="modal-article" data-lenis-prevent="" data-lenis-prevent-wheel="" data-lenis-prevent-touch="">
-        <p id="privacy-modal-text" class="modal-paragraph"></p>
-      </div>
-      <div class="modal-footer">
-        <button id="privacy-modal-done" class="read-post-btn" type="button">Жабу</button>
+      <div id="vf-media" class="viewfinder__media"></div>
+      <div class="viewfinder__bottom">
+        <span id="vf-caption" class="viewfinder__caption"></span>
+        <span id="vf-hint" class="viewfinder__hint">CLICK TO EXPAND ↗</span>
       </div>
     </div>
   </div>
 
-  <script defer src="assets/vendor/gsap.min.js"></script>
-  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/vendor/lenis.min.js"></script>
-  <script type="module" src="assets/js/main.js"></script>
+  <!-- DETAIL MODAL / LIGHTBOX (projects, ICPC, notes, privacy) -->
+  <div id="detail-modal" class="detail-backdrop" hidden>
+    <div id="detail-dialog" class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title" data-accent="red">
+      <span class="vf-corner vf-corner--tl"></span>
+      <span class="vf-corner vf-corner--tr"></span>
+      <span class="vf-corner vf-corner--bl"></span>
+      <span class="vf-corner vf-corner--br"></span>
+
+      <div class="detail-head">
+        <span class="detail-head__dot" aria-hidden="true"></span>
+        <span id="detail-kicker" class="detail-head__kicker"></span>
+        <span id="detail-counter" class="detail-head__counter"></span>
+        <button id="detail-close" class="icon-btn detail-close" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="detail-scroll" class="detail-scroll" data-lenis-prevent>
+        <div id="detail-media" class="detail-media">
+          <div id="detail-media-stage" class="detail-media__stage"></div>
+          <div class="detail-media__bar">
+            <button id="detail-prev" class="icon-btn detail-nav" type="button" aria-label="Previous slide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span id="detail-slide-caption" class="detail-media__caption"></span>
+            <span id="detail-dots" class="detail-media__dots"></span>
+            <button id="detail-next" class="icon-btn detail-nav" type="button" aria-label="Next slide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <h2 id="detail-title" class="detail-title"></h2>
+          <p id="detail-meta" class="detail-meta"></p>
+          <div id="detail-sections" class="detail-sections"></div>
+          <div id="detail-stack" class="detail-stack"></div>
+          <div id="detail-links" class="detail-links"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- GSAP 3 + ScrollTrigger + Lenis + Three.js (r160, last UMD build) via pinned CDN with SRI -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
+  <script defer src="main.js"></script>
 </body>
 </html>
