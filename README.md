@@ -1,7 +1,7 @@
 # Personal Portfolio Website — Adilet Sergazyuly
 
 Static, trilingual (**KZ / RU / EN**) editorial portfolio website for **Adilet Sergazyuly** (Kazakh-British Technical University — KBTU, BSc Computer Science in Information Systems, 2024–2028), paired with a dedicated English-only **Blog & Notes** page (`blog.html`).
-
+https://24b032017.freedev.app/
 ---
 
 ## Architecture & File Structure
@@ -44,31 +44,6 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000/index.html` and `http://localhost:8000/blog.html`.
-
----
-
-## Updating Content (5-Minute Maintenance)
-
-1. **Add or Edit Portfolio Projects / Subjects / ICPC Results:**
-   Edit `assets/js/data/profile.js`. Provide `kz`, `ru`, and `en` fields for localized items and ensure external links use `https:` or `mailto:` only.
-2. **Add or Edit Blog Posts & Technical Notes (`blog.html`):**
-   Edit `assets/js/data/posts.js`. Add structured `{ heading, paragraphs }` entries in English (`isSample: false` once you replace the starter Sample Notes).
-3. **Enabling Future Job Experience (`v2+`):**
-   `PROFILE.experience` in `assets/js/data/profile.js` is intentionally kept empty and unrendered in `v1`. When you add internships or work experience later, populate `PROFILE.experience` and add a corresponding section renderer block in `assets/js/renderer.js` and `index.html`.
-
----
-
-## Deploying to InfinityFree (Free HTTPS Subdomain)
-
-1. Create a free InfinityFree account, website subdomain, and provision **Free SSL** in the InfinityFree Client Area.
-2. Connect via FTP (or File Manager) to the site's `htdocs/` directory.
-3. Upload **only** the runtime static files into `htdocs/`:
-   - `index.html`
-   - `blog.html`
-   - `.htaccess`
-   - `assets/` (all subdirectories: `css/`, `js/`, `vendor/`)
-   *(Do **not** upload `docs/`, `profile-data.md`, `AGENTS.md`, or `.git/`.)*
-4. Visit `https://<your-subdomain>` and verify the HTTPS padlock, zero console/CSP errors, and security headers via `curl -I https://<your-subdomain>`.
 
 ---
 
