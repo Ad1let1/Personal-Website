@@ -109,6 +109,7 @@ export function createBlogModalController({ onPauseScroll, onResumeScroll } = {}
     if (onPauseScroll) onPauseScroll();
 
     document.addEventListener("keydown", handleKeyDown);
+    articleNode.scrollTop = 0;
     dialog.scrollTop = 0;
     closeBtn.focus();
   }

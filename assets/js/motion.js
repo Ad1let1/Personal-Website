@@ -7,6 +7,7 @@
    ========================================================================== */
 
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointerQuery = window.matchMedia("(pointer: fine)");
 
 export function createMotionController({ onAtmosphereChange } = {}) {
   let lenis = null;
@@ -270,11 +271,12 @@ export function createMotionController({ onAtmosphereChange } = {}) {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    if (LenisCtor && !lenis) {
+    if (LenisCtor && !lenis && finePointerQuery.matches) {
       lenis = new LenisCtor({
         duration: 1.05,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        syncTouch: false,
       });
 
       lenis.on("scroll", () => {
@@ -400,11 +402,16 @@ export function createMotionController({ onAtmosphereChange } = {}) {
   }
 
   function pause() {
-    if (lenis) lenis.stop();
+    if (lenis) {
+      lenis.stop();
+    }
   }
 
   function resume() {
-    if (lenis && !prefersReduced()) lenis.start();
+    if (lenis && !prefersReduced()) {
+      lenis.start();
+    }
+    document.documentElement.classList.remove("lenis-stopped");
   }
 
   if (typeof reducedMotionQuery.addEventListener === "function") {
