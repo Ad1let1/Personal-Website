@@ -1,0 +1,43 @@
+sequenceDiagram
+    autonumber
+    actor Visitor as Visitor (Desktop / Mobile)
+    participant Nav as Header & Language Switcher
+    participant I18n as i18n Engine & Storage
+    participant Store as browser localStorage
+    participant Data as Static Data Modules (KZ/RU/EN + EN Posts)
+    participant DOM as Safe DOM Renderer
+    participant Modal as Blog Reader Modal
+    participant Motion as GSAP + Lenis Motion Layer
+
+    Note over Visitor,Motion: Flow 1 — Trilingual Language Switching (KZ / RU / EN)
+    Visitor->>Nav: Click language button (KZ, RU, or EN)
+    Nav->>I18n: setLanguage(locale)
+    I18n->>I18n: Validate locale in ["kz", "ru", "en"] (fallback: "kz")
+    I18n->>Store: Save preferred locale ("portfolio_lang")
+    I18n->>DOM: Update html[lang] ("kk" | "ru" | "en") and document.title
+    I18n->>Data: Request UI chrome & portfolio content for locale
+    Data-->>DOM: Return localized strings & validated links
+    DOM->>DOM: Render UI & core sections via textContent / createElement (no innerHTML)
+    alt Locale is KZ or RU
+        DOM->>DOM: Show localized "Written in English" notice in Blog section
+        DOM->>DOM: Preserve lang="en" on English-only Blog & Notes cards
+    else Locale is EN
+        DOM->>DOM: Hide redundant non-English notice and keep lang="en"
+    end
+    DOM->>Motion: Refresh ScrollTrigger positions (if reduced-motion is off)
+    DOM-->>Visitor: Instant updated view (< 100ms, no page reload)
+
+    Note over Visitor,Motion: Flow 2 — Opening an English-Only Blog / Technical Note
+    Visitor->>DOM: Click or press Enter on a Blog / Note card
+    DOM->>Modal: openPost(postId)
+    Modal->>Data: Lookup post by validated postId
+    Data-->>Modal: Return English post metadata & structured paragraphs
+    Modal->>DOM: Populate dialog via textContent / createElement with lang="en"
+    Modal->>Motion: Pause Lenis smooth scroll (lock background scroll)
+    Modal->>Modal: Move keyboard focus to modal dialog & enable Escape handler
+    Modal-->>Visitor: Display accessible English-only Blog / Note reader
+
+    Visitor->>Modal: Click Close button, click backdrop, or press Escape
+    Modal->>Motion: Resume Lenis smooth scroll
+    Modal->>DOM: Close modal & restore focus to triggering card
+    Modal-->>Visitor: Return cleanly to previous scroll position

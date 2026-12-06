@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="description" content="Personal academic portfolio of Adilet Sergazyuly — KBTU Computer Science in Information Systems (2024–2028), ICPC, AI/ML projects, and technical notes.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Әділет Серғазыұлы — ҚБТУ · Ақпараттық жүйелер</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body data-page="portfolio">
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <a id="skip-link" class="skip-link" href="#main-content">Негізгі мазмұнға өту</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand-wordmark" href="#about">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span id="brand-wordmark-label">ADILET S.</span>
+        </a>
+        <div id="corner-socials" class="corner-socials"></div>
+      </div>
+
+      <nav id="primary-nav" class="header-nav" aria-label="Primary navigation">
+        <ul id="nav-list" class="nav-list"></ul>
+      </nav>
+
+      <div class="header-right">
+        <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Select language"></div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-brand-label" hidden>
+    <div class="drawer-top">
+      <span class="brand-wordmark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="drawer-brand-label">ADILET S.</span>
+      </span>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close menu"></button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <ul id="drawer-nav-list"></ul>
+    </nav>
+
+    <div class="drawer-footer">
+      <div id="drawer-socials" class="drawer-socials"></div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">
+            <span class="hero-kicker-dot" aria-hidden="true"></span>
+            <span id="hero-kicker-text">ҚБТУ · Ақпараттық жүйелер · 2028</span>
+          </p>
+
+          <h1 class="hero-title">
+            <span class="hero-line-mask">
+              <span id="hero-first-name" class="hero-line-inner">Әділет</span>
+            </span>
+            <span class="hero-line-mask">
+              <span id="hero-last-name" class="hero-line-inner">Серғазыұлы</span>
+            </span>
+          </h1>
+
+          <div class="hero-lead">
+            <p id="hero-role" class="hero-role">Болашақ AI/ML инженері, ҚБТУ 2028</p>
+            <p id="hero-bio" class="hero-bio">Жасанды интеллект (AI), ICPC спорттық бағдарламалау және математика бағыттарына қызығатын информатика студенті.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a id="hero-cta-projects" class="btn btn--primary kinetic-trigger" href="#projects" data-magnetic="true" data-magnetic-strength="0.24" data-magnetic-max="8">Жобаларды көру</a>
+            <a id="hero-cta-blog" class="btn btn--secondary kinetic-trigger" href="blog.html" data-magnetic="true" data-magnetic-strength="0.24" data-magnetic-max="8">Блог және жазбалар</a>
+          </div>
+        </div>
+
+        <figure class="hero-art">
+          <div id="hero-svg-frame" class="hero-svg-frame">
+            <svg class="hero-svg" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+              <rect x="16" y="16" width="288" height="288" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+              <line x1="16" y1="160" x2="304" y2="160" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+              <line x1="160" y1="16" x2="160" y2="304" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+              <line x1="16" y1="88" x2="304" y2="88" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+              <line x1="16" y1="232" x2="304" y2="232" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+
+              <g id="hero-graph-rings">
+                <circle cx="160" cy="160" r="102" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+                <circle cx="160" cy="160" r="54" stroke="currentColor" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="4 4"/>
+              </g>
+
+              <g id="hero-graph-nodes">
+                <path d="M 60 228 L 128 110 L 194 190 L 258 86" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.35"/>
+                <path d="M 60 228 L 234 234 L 128 110" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                <path d="M 194 190 L 234 234 L 258 86" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+
+                <path class="hero-graph-pulse" d="M 60 228 L 128 110 L 194 190 L 258 86" stroke-linecap="round"/>
+                <path class="hero-graph-pulse hero-graph-pulse--alt" d="M 60 228 L 234 234 L 258 86" stroke-linecap="round"/>
+
+                <circle cx="60" cy="228" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="128" cy="110" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="194" cy="190" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="234" cy="234" r="5" fill="#F6F5F0" stroke="currentColor" stroke-width="1.5"/>
+
+                <circle class="hero-node-ping" cx="258" cy="86" r="7" stroke="#C84B31" stroke-width="1.25"/>
+                <circle class="hero-node-ring" cx="258" cy="86" r="12" stroke="#C84B31" stroke-opacity="0.4" stroke-width="1"/>
+                <circle cx="258" cy="86" r="5.5" fill="#C84B31"/>
+              </g>
+            </svg>
+            <figcaption class="hero-svg-caption">
+              <span id="hero-svg-label">Алгоритмдер · Жүйелер · AI/ML</span>
+              <span id="hero-svg-index">FIG. 01</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <div class="container hero-bottom">
+        <div class="hero-hud" aria-label="Live editorial metadata">
+          <span class="hud-item">
+            <span class="hud-live-dot" aria-hidden="true"></span>
+            <span id="hero-meta-location">Алматы</span>
+            <span id="hud-almaty-time" class="hud-value">--:--:--</span>
+            <span id="hud-almaty-tz">UTC+5</span>
+          </span>
+          <span class="hud-item">
+            <span id="hud-scroll-label">ПРОГРЕСС</span>
+            <span id="hud-scroll-pct" class="hud-value">00%</span>
+          </span>
+          <span id="hero-meta-focus" class="hud-item">AI / ML · ICPC · Математика</span>
+        </div>
+        <a id="hero-scroll-cue" class="scroll-cue" href="#education">Төмен қарай</a>
+      </div>
+    </section>
+
+    <!-- 01 / Education & ICPC -->
+    <section id="education" class="editorial-section reveal-section">
+      <div class="container">
+        <div class="section-hairline" aria-hidden="true"></div>
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div id="edu-index" class="section-index">01</div>
+            <h2 id="edu-title" class="section-title">Білім және ICPC олимпиадалары</h2>
+            <p id="edu-subtitle" class="section-subtitle"></p>
+          </aside>
+
+          <div class="section-body">
+            <div class="subsection-block">
+              <h3 id="edu-subheading" class="subsection-heading"></h3>
+              <div id="education-list" class="editorial-list"></div>
+            </div>
+
+            <div class="subsection-block">
+              <h3 id="icpc-subheading" class="subsection-heading"></h3>
+              <div id="icpc-list" class="editorial-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Key Subjects & Languages -->
+    <section id="subjects" class="editorial-section reveal-section">
+      <div class="container">
+        <div class="section-hairline" aria-hidden="true"></div>
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div id="subjects-index" class="section-index">02</div>
+            <h2 id="subjects-title" class="section-title">Негізгі пәндер және тілдер</h2>
+            <p id="subjects-subtitle" class="section-subtitle"></p>
+          </aside>
+
+          <div class="section-body">
+            <div id="subjects-grid" class="subjects-grid"></div>
+
+            <div class="inline-spec-grid reveal-block">
+              <div>
+                <h3 id="languages-heading" class="subsection-heading"></h3>
+                <ul id="languages-list" class="spec-list"></ul>
+              </div>
+              <div>
+                <h3 id="next-focus-heading" class="subsection-heading"></h3>
+                <ul id="next-focus-list" class="spec-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Subject-Linked Projects (Nocturnal Obsidian Featured Chapter) -->
+    <section id="projects" class="editorial-section reveal-section chapter-nocturnal">
+      <div class="container">
+        <div class="section-hairline" aria-hidden="true"></div>
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div id="projects-index" class="section-index">03</div>
+            <h2 id="projects-title" class="section-title">Пәндік жобалар</h2>
+            <p id="projects-subtitle" class="section-subtitle"></p>
+          </aside>
+
+          <div class="section-body">
+            <div id="project-filter-bar" class="filter-bar"></div>
+            <div id="projects-list" class="editorial-list"></div>
+            <p id="projects-note" class="project-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Future Plans & Hobbies -->
+    <section id="hobbies" class="editorial-section reveal-section">
+      <div class="container">
+        <div class="section-hairline" aria-hidden="true"></div>
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div id="hobbies-index" class="section-index">04</div>
+            <h2 id="hobbies-title" class="section-title">Жоспарлар және қызығушылықтар</h2>
+            <p id="hobbies-subtitle" class="section-subtitle"></p>
+          </aside>
+
+          <div class="section-body">
+            <div class="plans-grid">
+              <div class="plan-panel reveal-block">
+                <h3 id="plans-heading" class="plan-panel-title"></h3>
+                <p id="plans-goal" class="plan-statement"></p>
+                <p id="plans-desc" class="row-detail"></p>
+              </div>
+
+              <div class="plan-panel reveal-block">
+                <h3 id="hobbies-heading" class="plan-panel-title"></h3>
+                <ul id="hobbies-list" class="editorial-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Nocturnal Obsidian Finale: Single-Line Contact Directory -->
+    <section id="contact" class="editorial-section reveal-section finale-dark">
+      <div class="container">
+        <div class="section-hairline" aria-hidden="true"></div>
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div id="contact-index" class="section-index">05</div>
+            <h2 id="contact-title" class="section-title">Байланыс</h2>
+            <p id="contact-subtitle" class="section-subtitle"></p>
+          </aside>
+
+          <div class="section-body">
+            <div id="contact-list" class="contact-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="privacy" class="site-footer finale-dark">
+    <div class="almaty-horizon" aria-hidden="true">
+      <svg class="almaty-horizon-svg" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
+        <path d="M0 98 L120 74 L210 86 L340 42 L440 68 L560 22 L670 58 L780 34 L910 72 L1040 16 L1160 54 L1290 38 L1440 82" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2"/>
+        <path d="M0 104 L160 88 L290 92 L410 62 L540 78 L660 46 L810 74 L950 52 L1110 76 L1260 60 L1440 94" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+        <path d="M0 108 Q 240 86, 480 96 T 960 90 T 1440 102" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="560" cy="22" r="2.5" fill="#E8745B"/>
+        <circle cx="1040" cy="16" r="2.5" fill="#5EEAD4"/>
+      </svg>
+    </div>
+
+    <div class="container footer-bar">
+      <span id="footer-copyright">© 2026 Әділет Серғазыұлы · ҚБТУ</span>
+      <div class="footer-bar-right">
+        <button id="privacy-trigger" class="privacy-trigger-btn" type="button" aria-haspopup="dialog" aria-controls="privacy-modal-dialog">Құпиялылық</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Accessible Privacy Notice Modal (FR-09 / AC-15) -->
+  <div id="privacy-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="privacy-modal-dialog" class="modal-dialog modal-dialog--compact" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+      <div class="modal-header">
+        <h2 id="privacy-modal-title" class="modal-heading-label">Құпиялылық туралы хабарлама</h2>
+        <button id="privacy-modal-close" class="modal-close-btn" type="button" aria-label="Close"></button>
+      </div>
+      <div class="modal-article">
+        <p id="privacy-modal-text" class="modal-paragraph"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="privacy-modal-done" class="read-post-btn" type="button">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

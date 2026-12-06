@@ -1,0 +1,48 @@
+flowchart TD
+    subgraph Hosting["<<deployment>> InfinityFree Free HTTPS Subdomain"]
+        HTACCESS["<<security>> Apache .htaccess Layer\nHTTPS Redirect, CSP, X-Frame-Options: DENY,\nnosniff, Referrer-Policy, Permissions-Policy,\nOptions -Indexes"]
+    end
+
+    subgraph Shell["<<presentation>> Static Presentation Shell"]
+        HTML["<<component>> index.html\nSemantic HTML5 Landmarks\n(header, nav, main, section, article, footer)"]
+        CSS["<<component>> Monochrome Editorial CSS\nDesign Tokens (>=4.5:1), Fluid Grid (320-1440px),\nReduced-Motion Styles"]
+        ASSETS["<<assets>> Visual & Font Assets\nOriginal Inline SVGs, Lucide Icons (ISC/MIT),\nGoogle Fonts cyrillic-ext (SIL OFL 1.1)"]
+    end
+
+    subgraph App["<<application>> Client-Side JavaScript Modules"]
+        BOOT["<<component>> App Bootstrap & Nav Controller\nResponsive Drawer, Scroll-Spy, Anchor Routing"]
+        I18N["<<component>> i18n & Locale Controller\nAuto-Detect + KZ Fallback, localStorage,\nhtml[lang] Sync (kk / ru / en)"]
+        RENDER["<<component>> Safe DOM Renderer\ntextContent & createElement Only (0 innerHTML),\nhttps:/mailto: URL Allowlist, rel=noopener noreferrer"]
+        BLOG["<<component>> Blog & Notes Modal Controller\nAccessible Dialog, Focus Trap, Escape Close,\nWCAG 3.1.2 lang='en' Container"]
+        MOTION["<<component>> Motion Controller\nGSAP Core + ScrollTrigger + Lenis (60fps GPU),\nprefers-reduced-motion Gate"]
+    end
+
+    subgraph DataLayer["<<data>> Static Data & Extension Modules"]
+        DICT["<<data>> UI Translation Dictionary\nKZ / RU / EN Chrome & Privacy Statement"]
+        PROFILE["<<data>> Portfolio Content Module\nIdentity, Education, ICPC, Subjects,\nProjects, Hobbies & Plans (KZ / RU / EN)"]
+        POSTS["<<data>> Static Blog & Notes Module\nEnglish-Only Technical Notes & Posts"]
+        EXP["<<future extension>> Experience Schema Hook\nDocumented Only — Unrendered in v1"]
+    end
+
+    Browser["<<external>> Visitor Browser\n(localStorage + prefers-reduced-motion)"]
+
+    Browser -->|"HTTPS (TLS)"| HTACCESS
+    HTACCESS --> HTML
+    HTML --> CSS
+    HTML --> ASSETS
+    HTML --> BOOT
+
+    BOOT --> I18N
+    BOOT --> BLOG
+    BOOT --> MOTION
+    I18N <-->|"Read/Write lang pref"| Browser
+    I18N --> DICT
+    I18N --> PROFILE
+    I18N --> RENDER
+    BLOG --> POSTS
+    BLOG --> RENDER
+    BLOG -->|"Pause/Resume Scroll"| MOTION
+    RENDER --> HTML
+    Browser -.->|"prefers-reduced-motion"| MOTION
+    MOTION -->|"transform / opacity only"| HTML
+    EXP -.->|"Deferred (v2+)"| PROFILE

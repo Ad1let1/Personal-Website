@@ -1,0 +1,42 @@
+# ==============================================================================
+# InfinityFree Static Hosting Security & HTTPS Configuration
+# ==============================================================================
+
+# Disable directory listing
+Options -Indexes
+
+# Block direct HTTP access to sensitive dotfiles (except ACME Free SSL challenge)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Allow Let's Encrypt / ZeroSSL validation paths
+  RewriteRule ^\.well-known/ - [L]
+
+  # Deny access to hidden files (.htaccess, .git, .env, etc.)
+  RewriteRule (^\.|/\.) - [F,L]
+
+  # Enforce HTTPS (handles standard HTTPS and reverse-proxy X-Forwarded-Proto)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Block private/documentation markdown files if accidentally uploaded to htdocs
+<FilesMatch "^(AGENTS|profile-data)\.md$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# HTTP Defense-in-Depth Security Headers
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none';"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>

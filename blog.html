@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="description" content="English technical notes and blog by Adilet Sergazyuly — ICPC, algorithms, and machine learning fundamentals.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Блог және жазбалар — Әділет Серғазыұлы</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body data-page="blog">
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <a id="skip-link" class="skip-link" href="#main-content">Негізгі мазмұнға өту</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand-wordmark" href="index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span id="brand-wordmark-label">ADILET S.</span>
+        </a>
+        <div id="corner-socials" class="corner-socials"></div>
+      </div>
+
+      <nav id="primary-nav" class="header-nav" aria-label="Primary navigation">
+        <ul id="nav-list" class="nav-list"></ul>
+      </nav>
+
+      <div class="header-right">
+        <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Select language"></div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-brand-label" hidden>
+    <div class="drawer-top">
+      <span class="brand-wordmark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="drawer-brand-label">ADILET S.</span>
+      </span>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close menu"></button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <ul id="drawer-nav-list"></ul>
+    </nav>
+
+    <div class="drawer-footer">
+      <div id="drawer-socials" class="drawer-socials"></div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="blog-page-header">
+      <div class="container">
+        <a id="back-to-portfolio" class="back-link wavy-link" href="index.html">Портфолиоға оралу</a>
+
+        <p class="hero-kicker">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          <span id="blog-kicker">Ағылшын тіліндегі жазбалар</span>
+        </p>
+
+        <h1 id="blog-title" class="blog-hero-title">Блог және техникалық жазбалар</h1>
+        <p id="blog-subtitle" class="blog-hero-subtitle"></p>
+
+        <div id="blog-en-notice" class="lang-notice-banner" role="note" hidden></div>
+      </div>
+    </section>
+
+    <section class="blog-section reveal-section">
+      <div class="container">
+        <div id="blog-filter-bar" class="filter-bar"></div>
+        <div id="blog-list" class="blog-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blog Reader Modal -->
+  <div id="blog-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="blog-modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title">
+      <div class="modal-header">
+        <div id="blog-modal-meta" class="modal-meta"></div>
+        <button id="blog-modal-close" class="modal-close-btn" type="button" aria-label="Close"></button>
+      </div>
+
+      <article id="blog-modal-article" class="modal-article" lang="en"></article>
+
+      <div class="modal-footer">
+        <button id="blog-modal-back" class="read-post-btn" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Obsidian Footer Bar with Almaty Horizon & Discreet Privacy Trigger -->
+  <footer id="privacy" class="site-footer finale-dark">
+    <div class="almaty-horizon" aria-hidden="true">
+      <svg class="almaty-horizon-svg" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none">
+        <path d="M0 98 L120 74 L210 86 L340 42 L440 68 L560 22 L670 58 L780 34 L910 72 L1040 16 L1160 54 L1290 38 L1440 82" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.2"/>
+        <path d="M0 104 L160 88 L290 92 L410 62 L540 78 L660 46 L810 74 L950 52 L1110 76 L1260 60 L1440 94" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+        <path d="M0 108 Q 240 86, 480 96 T 960 90 T 1440 102" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="560" cy="22" r="2.5" fill="#E8745B"/>
+        <circle cx="1040" cy="16" r="2.5" fill="#5EEAD4"/>
+      </svg>
+    </div>
+
+    <div class="container footer-bar">
+      <span id="footer-copyright">© 2026 Әділет Серғазыұлы · ҚБТУ</span>
+      <div class="footer-bar-right">
+        <button id="privacy-trigger" class="privacy-trigger-btn" type="button" aria-haspopup="dialog" aria-controls="privacy-modal-dialog">Құпиялылық</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Accessible Privacy Notice Modal (FR-09 / AC-15) -->
+  <div id="privacy-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="privacy-modal-dialog" class="modal-dialog modal-dialog--compact" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+      <div class="modal-header">
+        <h2 id="privacy-modal-title" class="modal-heading-label">Құпиялылық туралы хабарлама</h2>
+        <button id="privacy-modal-close" class="modal-close-btn" type="button" aria-label="Close"></button>
+      </div>
+      <div class="modal-article">
+        <p id="privacy-modal-text" class="modal-paragraph"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="privacy-modal-done" class="read-post-btn" type="button">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
