@@ -18,6 +18,7 @@ import { createMotionController } from "./motion.js";
 import { createInteractionController } from "./interactions.js";
 import { createAmbientCanvasController } from "./ambient-canvas.js";
 import { createHoverPreviewController } from "./hover-preview.js";
+import { trapDialogFocus } from "./security.js";
 
 const GOOGLE_FONTS_HREF =
   "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap";
@@ -99,8 +100,12 @@ function bootstrap() {
   }
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && drawerOpen) {
+    if (!drawerOpen) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
       closeDrawer();
+    } else if (event.key === "Tab") {
+      trapDialogFocus(drawer, event);
     }
   });
 
@@ -175,15 +180,21 @@ function bootstrap() {
     }
 
     if (!bottomSpyBound) {
+      let bottomSpyRaf = false;
       window.addEventListener(
         "scroll",
         () => {
-          const nearBottom =
-            window.scrollY + window.innerHeight >=
-            document.documentElement.scrollHeight - 40;
-          if (nearBottom) {
-            setActiveNavSection("contact");
-          }
+          if (bottomSpyRaf) return;
+          bottomSpyRaf = true;
+          requestAnimationFrame(() => {
+            const nearBottom =
+              window.scrollY + window.innerHeight >=
+              document.documentElement.scrollHeight - 40;
+            if (nearBottom) {
+              setActiveNavSection("contact");
+            }
+            bottomSpyRaf = false;
+          });
         },
         { passive: true }
       );

@@ -356,7 +356,12 @@ export function createHoverPreviewController() {
   function renderPreviewContent(item) {
     if (!item || !mediaSlot || !tagEl || !captionEl) return;
 
-    tagEl.textContent = item.previewTag || "PREVIEW";
+    const tag = item.previewTag;
+    tagEl.textContent =
+      tag && typeof tag === "object"
+        ? tag[currentLocale] || tag.en || tag.kz || "PREVIEW"
+        : String(tag || "PREVIEW");
+
     const cap = item.previewCaption;
     captionEl.textContent =
       cap && typeof cap === "object"

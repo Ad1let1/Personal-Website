@@ -289,7 +289,11 @@ export const PROFILE = {
       },
       url: null,
       previewKind: "ml-churn",
-      previewTag: "ML · CLASSIFICATION CURVE",
+      previewTag: {
+        kz: "ML · КЛАССИФИКАЦИЯ ҚИСЫҒЫ",
+        ru: "ML · КРИВАЯ КЛАССИФИКАЦИИ",
+        en: "ML · CLASSIFICATION CURVE",
+      },
       previewCaption: {
         kz: "Telco Churn · Ықтималдық және ROC шегі",
         ru: "Telco Churn · Кривая классификации",
@@ -323,7 +327,11 @@ export const PROFILE = {
       },
       url: null,
       previewKind: "oop-uml",
-      previewTag: "JAVA · OOP ARCHITECTURE",
+      previewTag: {
+        kz: "JAVA · ООП АРХИТЕКТУРАСЫ",
+        ru: "JAVA · АРХИТЕКТУРА ООП",
+        en: "JAVA · OOP ARCHITECTURE",
+      },
       previewCaption: {
         kz: "Пәндерге тіркелу · Класс диаграммасы",
         ru: "Регистрация на курсы · Схема классов",
@@ -355,7 +363,11 @@ export const PROFILE = {
         en: "Solving problems",
       },
       previewKind: "hobby-problems",
-      previewTag: "HOBBY · ALGORITHMS",
+      previewTag: {
+        kz: "ХОББИ · АЛГОРИТМДЕР",
+        ru: "ХОББИ · АЛГОРИТМЫ",
+        en: "HOBBY · ALGORITHMS",
+      },
       previewCaption: {
         kz: "Графтар, DP және олимпиадалық есептер",
         ru: "Графы, ДП и олимпиадные задачи",
@@ -371,7 +383,11 @@ export const PROFILE = {
         en: "Learning languages",
       },
       previewKind: "hobby-languages",
-      previewTag: "HOBBY · KZ · RU · EN · ZH",
+      previewTag: {
+        kz: "ХОББИ · ҚАЗ · ОРЫС · АҒЫЛ · ҚЫТАЙ",
+        ru: "ХОББИ · КАЗ · РУС · АНГЛ · КИТ",
+        en: "HOBBY · KZ · RU · EN · ZH",
+      },
       previewCaption: {
         kz: "Қазақ C2 · Орыс B2 · Ағылшын B1 · Қытай A1",
         ru: "Казахский C2 · Русский B2 · Английский B1 · Китайский A1",
@@ -387,7 +403,11 @@ export const PROFILE = {
         en: "Hiking",
       },
       previewKind: "hobby-hiking",
-      previewTag: "HOBBY · ALMATY PEAKS",
+      previewTag: {
+        kz: "ХОББИ · АЛМАТЫ ШЫҢДАРЫ",
+        ru: "ХОББИ · ГОРЫ АЛМАТЫ",
+        en: "HOBBY · ALMATY PEAKS",
+      },
       previewCaption: {
         kz: "Іле Алатауы · Алматы таулары",
         ru: "Заилийский Алатау · Горы Алматы",

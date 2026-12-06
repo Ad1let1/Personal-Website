@@ -23,8 +23,8 @@ export function sanitizeUrl(rawUrl, { allowRelative = false, allowMedia = false 
     return null;
   }
 
-  if (allowMedia && SAFE_MEDIA_PREFIX.test(trimmed) && !trimmed.includes("..")) {
-    return trimmed;
+  if (allowMedia) {
+    return SAFE_MEDIA_PREFIX.test(trimmed) && !trimmed.includes("..") ? trimmed : null;
   }
 
   if (allowRelative) {
@@ -255,5 +255,28 @@ export function createWavyUnderline() {
 
   svg.appendChild(path);
   return el("span", { className: "wavy-underline-wrap", attrs: { "aria-hidden": "true" } }, [svg]);
+}
+
+/**
+ * Trap Tab / Shift+Tab keyboard focus inside an open modal or drawer dialog.
+ */
+export function trapDialogFocus(dialog, event) {
+  if (!dialog || event.key !== "Tab") return;
+
+  const focusables = dialog.querySelectorAll(
+    'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+  );
+  if (focusables.length === 0) return;
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 

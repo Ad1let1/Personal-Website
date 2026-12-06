@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="description" content="Personal academic portfolio of Adilet Sergazyuly — KBTU Computer Science in Information Systems (2024–2028), ICPC, AI/ML projects, and technical notes.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Әділет Серғазыұлы — ҚБТУ · Ақпараттық жүйелер</title>
@@ -54,7 +54,7 @@
       <button id="drawer-close" class="drawer-close" type="button" aria-label="Close menu"></button>
     </div>
 
-    <nav class="drawer-nav" aria-label="Mobile navigation">
+    <nav id="mobile-drawer-nav" class="drawer-nav" aria-label="Mobile navigation">
       <ul id="drawer-nav-list"></ul>
     </nav>
 
@@ -134,7 +134,7 @@
       </div>
 
       <div class="container hero-bottom">
-        <div class="hero-hud" aria-label="Live editorial metadata">
+        <div id="hero-hud" class="hero-hud" aria-label="Live editorial metadata">
           <span class="hud-item">
             <span class="hud-live-dot" aria-hidden="true"></span>
             <span id="hero-meta-location">Алматы</span>

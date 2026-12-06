@@ -20,6 +20,7 @@ export const I18N = {
     brandShort: "ADILET S.",
     nav: {
       mainAria: "Негізгі навигация",
+      mobileNavAria: "Мобильді навигация",
       mobileOpen: "Мәзірді ашу",
       mobileClose: "Мәзірді жабу",
       langSwitcherAria: "Тілді таңдау",
@@ -42,6 +43,7 @@ export const I18N = {
       metaTimeZone: "UTC+5",
       metaScrollLabel: "ПРОГРЕСС",
       metaFocus: "AI / ML · ICPC · Математика",
+      hudAria: "Алматы уақыты мен оқу прогресі",
     },
     sections: {
       education: {
@@ -117,6 +119,7 @@ export const I18N = {
     brandShort: "ADILET S.",
     nav: {
       mainAria: "Основная навигация",
+      mobileNavAria: "Мобильная навигация",
       mobileOpen: "Открыть меню",
       mobileClose: "Закрыть меню",
       langSwitcherAria: "Выбор языка",
@@ -139,6 +142,7 @@ export const I18N = {
       metaTimeZone: "UTC+5",
       metaScrollLabel: "ПРОГРЕСС",
       metaFocus: "AI / ML · ICPC · Математика",
+      hudAria: "Местное время в Алматы и прогресс чтения",
     },
     sections: {
       education: {
@@ -214,6 +218,7 @@ export const I18N = {
     brandShort: "ADILET S.",
     nav: {
       mainAria: "Primary navigation",
+      mobileNavAria: "Mobile navigation",
       mobileOpen: "Open menu",
       mobileClose: "Close menu",
       langSwitcherAria: "Select language",
@@ -236,6 +241,7 @@ export const I18N = {
       metaTimeZone: "UTC+5",
       metaScrollLabel: "SCROLL",
       metaFocus: "AI / ML · ICPC · Mathematics",
+      hudAria: "Live Almaty time and reading progress",
     },
     sections: {
       education: {

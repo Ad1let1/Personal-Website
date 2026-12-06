@@ -1,0 +1,10 @@
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Secrets, environment variables & local logs/backups
+.env
+.env.*
+*.log
+*.bak
+*.tmp

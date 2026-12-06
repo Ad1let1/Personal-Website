@@ -4,7 +4,7 @@
    - Localized KZ / RU / EN statement, Escape/backdrop close, focus restore
    ========================================================================== */
 
-import { clearNode, createIconSvg } from "./security.js";
+import { clearNode, createIconSvg, trapDialogFocus } from "./security.js";
 import { getDictionary } from "./i18n-engine.js";
 
 export function createPrivacyModalController({ onPauseScroll, onResumeScroll } = {}) {
@@ -40,32 +40,13 @@ export function createPrivacyModalController({ onPauseScroll, onResumeScroll } =
     closeIconBtn.appendChild(createIconSvg("x"));
   }
 
-  function trapFocus(event) {
-    if (!isOpen || event.key !== "Tab") return;
-    const focusables = dialog.querySelectorAll(
-      'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-    );
-    if (focusables.length === 0) return;
-
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
   function handleKeyDown(event) {
     if (!isOpen) return;
     if (event.key === "Escape") {
       event.preventDefault();
       close();
     } else if (event.key === "Tab") {
-      trapFocus(event);
+      trapDialogFocus(dialog, event);
     }
   }
 

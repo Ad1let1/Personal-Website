@@ -11,20 +11,27 @@ https://24b032017.freedev.app/
 ├── index.html                  # Primary single-page editorial portfolio
 ├── blog.html                   # Dedicated English-only Blog & Notes page
 ├── .htaccess                   # InfinityFree HTTPS redirect & HTTP security headers
+├── .gitignore                  # Ignores OS junk (.DS_Store) and local secrets/logs
 ├── assets/
 │   ├── css/
-│   │   ├── tokens.css          # Monochrome palette, typography & spacing tokens
+│   │   ├── tokens.css          # Monochrome & nocturnal palette, typography & spacing tokens
 │   │   ├── base.css            # Accessibility reset, focus styles, reduced-motion defaults
-│   │   └── layout.css          # Editorial grids, header, mobile drawer, blog modal
+│   │   └── layout.css          # Editorial grids, header, drawer, hover preview, modals
+│   ├── img/
+│   │   └── favicon.svg         # Monochrome SVG favicon
 │   ├── js/
 │   │   ├── data/
 │   │   │   ├── i18n.js         # KZ / RU / EN UI chrome & Privacy Notice
 │   │   │   ├── profile.js      # Factual portfolio data (KZ/RU/EN) + future `experience` hook
 │   │   │   └── posts.js        # English-only Blog & Technical Notes
-│   │   ├── security.js         # URL protocol allowlist (https:/mailto:) & safe DOM helpers
+│   │   ├── security.js         # URL allowlist, safe DOM helpers & shared dialog focus trap
 │   │   ├── renderer.js         # Safe DOM rendering (textContent / createElement only)
 │   │   ├── i18n-engine.js      # Browser locale detection + KZ fallback + localStorage sync
 │   │   ├── blog-modal.js       # Accessible English-only post reader dialog (lang="en")
+│   │   ├── privacy-modal.js    # Accessible localized Privacy Notice modal dialog
+│   │   ├── ambient-canvas.js   # Scroll-driven ambient constellation canvas (reduced-motion gated)
+│   │   ├── hover-preview.js    # Desktop floating hover preview frame (local media / inline SVG)
+│   │   ├── interactions.js     # Live Almaty clock, magnetic buttons & Hero graph parallax
 │   │   ├── motion.js           # GSAP + Lenis 60fps controller + prefers-reduced-motion gate
 │   │   └── main.js             # App bootstrap, mobile drawer, filters & scroll-spy
 │   └── vendor/                 # Self-hosted minified GSAP 3.12.7, ScrollTrigger & Lenis 1.1.20
@@ -56,8 +63,8 @@ grep -rnE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Fun
 # 2. Safe external links check
 grep -rn 'target="_blank"' index.html blog.html assets/js/
 
-# 3. PII & secrets guard scan
-grep -rniE "(\+7|8\s?\(7[0-9]{2}\)|IIN|ИИН|ЖСН|GPA|transcript|password|ftp_pass)" index.html blog.html assets/
+# 3. PII & secrets guard scan (excluding minified third-party vendor bundles)
+grep -rniE "(\+7|8\s?\(7[0-9]{2}\)|\bIIN\b|\bИИН\b|\bЖСН\b|\bGPA\b|\btranscript\b|\bpassword\b|\bftp_pass\b)" index.html blog.html assets/css/ assets/js/
 ```
 
 ---

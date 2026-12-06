@@ -165,6 +165,11 @@ export function renderSharedChrome(locale, pageType, onLocaleSelect) {
     drawerClose.appendChild(createIconSvg("x"));
   }
 
+  const drawerNav = document.getElementById("mobile-drawer-nav");
+  if (drawerNav) {
+    drawerNav.setAttribute("aria-label", dict.nav.mobileNavAria);
+  }
+
   const drawerNavList = document.getElementById("drawer-nav-list");
   if (drawerNavList) {
     clearNode(drawerNavList);
@@ -229,6 +234,11 @@ export function renderPortfolioPage(locale, { activeSubjectFilter = "all", onSub
       createKineticText(dict.hero.ctaBlog),
       createIconSvg("arrow-up-right")
     );
+  }
+
+  const heroHud = document.getElementById("hero-hud");
+  if (heroHud) {
+    heroHud.setAttribute("aria-label", dict.hero.hudAria);
   }
 
   setText("hero-svg-label", dict.hero.svgLabel);
@@ -513,12 +523,16 @@ export function renderPortfolioPage(locale, { activeSubjectFilter = "all", onSub
             className: "copy-email-btn",
             attrs: {
               type: "button",
-              "aria-live": "polite",
               "data-copy-email": ch.copyValue,
             },
           },
           [copyIconWrap, copyLabel]
         );
+
+        const copyStatus = el("span", {
+          className: "sr-only",
+          attrs: { role: "status", "aria-live": "polite" },
+        });
 
         let resetTimer = null;
         copyBtn.addEventListener("click", async () => {
@@ -528,6 +542,7 @@ export function renderPortfolioPage(locale, { activeSubjectFilter = "all", onSub
           clearNode(copyIconWrap);
           copyIconWrap.appendChild(createIconSvg("check"));
           copyLabel.textContent = dict.sections.contact.copiedBtn;
+          copyStatus.textContent = `${dict.sections.contact.copiedBtn}: ${ch.copyValue}`;
 
           if (resetTimer) window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(() => {
@@ -535,12 +550,13 @@ export function renderPortfolioPage(locale, { activeSubjectFilter = "all", onSub
             clearNode(copyIconWrap);
             copyIconWrap.appendChild(createIconSvg("copy"));
             copyLabel.textContent = dict.sections.contact.copyBtn;
+            copyStatus.textContent = "";
           }, 2000);
         });
 
         const row = el("div", { className: "contact-row contact-row--email reveal-row" }, [
           mailLink,
-          el("div", { className: "contact-actions" }, [copyBtn]),
+          el("div", { className: "contact-actions" }, [copyBtn, copyStatus]),
         ]);
         contactList.appendChild(row);
         continue;
